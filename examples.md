@@ -16,9 +16,10 @@ Expected result:
 
 ## Example 2: Architecture diagram page
 
-Use VBA mode when:
+Use python-pptx mode when:
 
 - the page is mostly boxes, arrows, labels, and containers
+- the goal is a normal editable PPTX without relying on macros
 - future editing matters more than perfect texture fidelity
 
 Expected result:
@@ -27,7 +28,21 @@ Expected result:
 - labels stay editable
 - connectors can be adjusted later
 
-## Example 3: Weak visual foundation
+## Example 3: PowerPoint-side macro automation
+
+Use VBA mode when:
+
+- the page is structured enough for native shapes
+- the current workflow already depends on PowerPoint macro execution
+- macro import and execution is the most practical write path
+
+Expected result:
+
+- PowerPoint-native rebuild driven from VBA modules
+- editable shapes and text boxes
+- easier handoff into VBA-centric Office workflows
+
+## Example 4: Weak visual foundation
 
 Use image-first mode when:
 
@@ -38,4 +53,4 @@ Use image-first mode when:
 Expected result:
 
 - a stronger page visual first
-- then hybrid or VBA reconstruction only if needed
+- then hybrid, python-pptx, or VBA reconstruction only if needed

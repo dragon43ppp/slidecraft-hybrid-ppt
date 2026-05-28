@@ -1,109 +1,131 @@
 # SlideCraft Hybrid PPT
 
-[中文说明](./README.zh-CN.md)
+中文优先说明。  
+English version: [README.en.md](./README.en.md)
 
-SlideCraft Hybrid PPT is a practical presentation-production skill for people who need real editable PowerPoint decks, not just pretty mockups.
+SlideCraft Hybrid PPT 是一个面向真实交付场景的 PowerPoint 生产型 skill，目标不是只给出设计建议，而是帮助用户把杂乱素材真正做成可交付、可编辑、可持续迭代的 PPT。
 
-It combines three routes inside one workflow:
+它整合了四条常见路线：
 
-- image-first redesign when a page needs a better visual foundation
-- hybrid editable PPT reconstruction when fidelity matters
-- VBA reconstruction when a slide is structured enough for shape-native rebuilding
+- 图片优先重设计
+- Hybrid 可编辑重建
+- `python-pptx` 原生对象重建
+- VBA 原生重建
 
-## Why this exists
+## 这个 skill 解决什么问题
 
-Most presentation work lives in the messy middle:
+很多 PPT 工作并不是“从零画一页好看的图”，而是：
 
-- source material is inconsistent
-- some pages are screenshots
-- some pages are diagrams
-- some pages are architecture frameworks or layered capability maps
-- some pages need to stay close to the original
-- some pages need to become editable for future reuse
+- 原始材料很乱
+- 有些页是截图
+- 有些页是架构图
+- 有些页必须保留原来的视觉感觉
+- 有些页又必须做成真正可编辑
 
-A single method does not solve all of that well.
+如果只用一种方法，通常很难兼顾效果和效率。
 
-This skill exists to make pragmatic decisions page by page and ship a usable result fast.
+这个 skill 的价值就在于按页判断，用最合适的方式交付真正能用的结果。
 
-## What it does well
+## 适合什么场景
 
-- turns rough materials into polished PPT pages
-- preserves fidelity where screenshots and dense visuals matter
-- makes practical elements editable: titles, text blocks, labels, tables, cards
-- helps decide when to redesign versus rebuild
-- supports both hybrid and VBA workflows
-- supports editable reconstruction of architecture diagrams, frameworks, and structured infographic pages
+- 客户汇报 PPT
+- 内部方案型 PPT
+- 监控大屏、仪表盘、架构总结页
+- AI 出图后还要继续做可编辑覆盖
+- 老旧 PPT 页面局部重建
+- 需要把架构图、能力图、流程图做成原生可编辑对象
 
-## Best use cases
+## 核心能力
 
-- client delivery decks
-- internal solution presentations
-- complex monitoring / dashboard / enterprise slides
-- AI-generated presentation visuals that still need editable overlays
-- partial reconstruction of legacy PPT pages
-- editable architecture and capability-diagram rebuilds
+### 1. 图片优先重设计
 
-## Working philosophy
+适合：
 
-The goal is not maximum editability at any cost.
+- 页面结构不清楚
+- 视觉基础不好
+- 图标、示意图、场景图需要先重画
 
-The goal is:
+目标：
 
-- the deck looks right
-- the important content is editable
-- the user can continue working with it tomorrow
+- 先把页面视觉做顺
+- 为后续 PPT 可编辑化打底
 
-## Reconstruction modes
+### 2. Hybrid 可编辑 PPT
 
-### Hybrid mode
+适合：
 
-Best for:
+- 仪表盘页
+- 监控截图页
+- 大量图表和复杂视觉区域并存的页面
 
-- dashboards
-- monitoring screens
-- screenshot-heavy enterprise slides
+做法：
 
-Approach:
+- 保留复杂视觉区域为图片
+- 把标题、长文案、标签、表格、卡片等做成可编辑对象
 
-- preserve complex visual regions as images
-- rebuild titles, labels, text blocks, and practical cards as editable objects
+### 3. `python-pptx` 原生对象重建
 
-### VBA mode
+适合：
 
-Best for:
+- 架构图
+- 附件页
+- 框架图
+- 能力地图
+- 规则明确、布局稳定的结构化页面
 
-- architecture pages
-- framework slides
-- capability maps
-- flow and relationship diagrams
-- structured cards and panel layouts
+做法：
 
-Approach:
+- 用 `python-pptx` 直接生成 PPT 原生对象
+- 输出普通 `pptx`
+- 不依赖宏执行
+- 适合做可编辑架构图、附件页、结构化框架页
 
-- rebuild the page with native shapes, lines, labels, and text boxes
-- use PowerPoint objects where future editing matters more than screenshot fidelity
+这条路线的典型结果通常会是：
 
-## Included files
+- 只有 PowerPoint 原生对象
+- 文本框、圆角矩形、连接线、标签都可编辑
+- `0` 张图片或极少图片
+
+### 4. VBA 原生重建
+
+适合：
+
+- 需要直接走 PowerPoint 宏自动化
+- 结构化页面适合用 PowerPoint 原生形状重建
+- 某些场景下 VBA 比 `python-pptx` 更方便接入现有 PowerPoint 工作流
+
+做法：
+
+- 用 PowerPoint 原生形状、线条、文本框进行重建
+- 更适合与 PowerPoint 端自动化联动
+
+## 工作原则
+
+这个 skill 不追求“所有页面都强行全可编辑”。
+
+更重视的是三件事：
+
+- 视觉别做坏
+- 重要内容可编辑
+- 用户第二天还能继续改、继续复用
+
+## 仓库内容
 
 - `SKILL.md`
 - `references/workflow.md`
 - `references/project-setup.md`
 - `examples.md`
 
-## Positioning
+## 安装方式
 
-If you need a production-minded PPT workflow that respects both visual quality and editability, this skill is the operational layer between rough content and a presentable deck.
-
-## Installation
-
-Copy this folder into your Codex skills directory, for example:
+把整个目录复制到你的 Codex skill 目录，例如：
 
 ```text
 $CODEX_HOME/skills/slidecraft-hybrid-ppt
 ```
 
-## Notes
+## 补充说明
 
-- This is a workflow skill, not a standalone PPT generator binary.
-- It is designed to help an agent decide when to redesign, when to preserve, and when to rebuild.
-- You should adapt the referenced working paths and scripts to your own environment.
+- 这是工作流型 skill，不是单独的 PPT 二进制工具
+- 它更像一个“如何决定路线并落地产物”的生产方法
+- 你应该根据自己的工作目录、脚本和模板环境做适配

@@ -2,7 +2,7 @@
 
 ## Current preferred route
 
-For dashboards, monitoring screens, architecture summaries, capability maps, and complex enterprise presentation pages:
+For dashboards, monitoring screens, architecture summaries, capability maps, attachment pages, and complex enterprise presentation pages:
 
 1. discuss requirements in Chinese
 2. generate or refine visuals if needed
@@ -43,6 +43,15 @@ For dashboards, monitoring screens, architecture summaries, capability maps, and
 - relationship diagrams
 - card-based structured pages
 - flowcharts with editable labels and arrows
+
+### Good python-pptx-native targets
+
+- attachment pages with stable structure
+- architecture summaries
+- framework slides
+- capability maps
+- structured text-heavy diagrams
+- pages that should become normal editable PPTX without macro dependence
 
 ## Quality rule
 

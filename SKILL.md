@@ -1,6 +1,6 @@
 ---
 name: slidecraft-hybrid-ppt
-description: Build polished editable PowerPoint decks from messy source material using a practical slide-by-slide workflow: redesign weak visuals when needed, preserve image-heavy regions where fidelity matters, reconstruct structured slides with editable PPT objects, and use VBA for native rebuilding of diagrams, architecture pages, and selected layout-heavy slides. Use when the user wants a real presentation delivered fast, not just design advice.
+description: Build polished editable PowerPoint decks from messy source material using a practical slide-by-slide workflow: redesign weak visuals when needed, preserve image-heavy regions where fidelity matters, reconstruct structured slides with editable PPT objects, use python-pptx for native shape rebuilding when possible, and use VBA when PowerPoint-native automation is the better write path. Use when the user wants a real presentation delivered fast, not just design advice.
 ---
 
 # slidecraft-hybrid-ppt
@@ -25,7 +25,7 @@ Use this skill when the user wants to:
 - refine a rough deck into a client-ready presentation
 - turn images or drafts into editable PPT pages
 - rebuild selected parts of a slide while preserving the original look
-- choose between image-first, hybrid, and VBA reconstruction
+- choose between image-first, hybrid, python-pptx reconstruction, and VBA reconstruction
 - reconstruct architecture diagrams and structured infographic pages into editable objects
 
 ## Core value
@@ -47,8 +47,9 @@ When using this skill:
 2. Identify which pages need redesign versus reconstruction.
 3. Use image generation first when the layout still looks weak.
 4. Prefer a hybrid editable route for design-heavy or dashboard-like pages.
-5. Use VBA when the page is structured enough for shape-native reconstruction.
-6. Deliver a real PPT result, not just suggestions.
+5. Prefer python-pptx native object rebuilding for structured slides when direct PPT object output is practical.
+6. Use VBA when the page is structured enough for shape-native reconstruction and PowerPoint-side macro automation is the better write path.
+7. Deliver a real PPT result, not just suggestions.
 
 ## Decision rules
 
@@ -80,6 +81,13 @@ Hybrid means:
 - native PowerPoint objects matter more than exact visual replication
 - the page is an architecture diagram, relationship map, framework page, or infographic that benefits from real editable shapes
 
+### Use python-pptx native reconstruction when
+
+- the page is structured enough to be rebuilt with text boxes, rounded rectangles, connectors, labels, and native layout objects
+- the user wants a normal editable PPTX without requiring macro execution
+- the target is an architecture diagram, attachment page, capability map, or structured infographic
+- programmatic slide generation is more stable than VBA in the current environment
+
 ### Use diagram reconstruction when
 
 - the source is a framework diagram, architecture overview, capability map, flowchart, or card-based infographic
@@ -98,6 +106,7 @@ This skill favors the best working slide over the most dogmatic reconstruction.
 - editable hybrid PPT pages
 - redesigned slide backgrounds ready for text overlay
 - reconstructed structured slides with native shapes
+- python-pptx rebuilt editable architecture and framework pages
 - editable architecture diagrams and framework slides
 - VBA-based rebuild modules for structured pages
 - practical delivery-ready PPT decks
