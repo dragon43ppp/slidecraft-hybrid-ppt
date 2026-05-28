@@ -1,5 +1,7 @@
 # SlideCraft Hybrid PPT
 
+[中文说明](./README.zh-CN.md)
+
 SlideCraft Hybrid PPT is a practical presentation-production skill for people who need real editable PowerPoint decks, not just pretty mockups.
 
 It combines three routes inside one workflow:
@@ -86,6 +88,7 @@ Approach:
 - `SKILL.md`
 - `references/workflow.md`
 - `references/project-setup.md`
+- `examples.md`
 
 ## Positioning
 
