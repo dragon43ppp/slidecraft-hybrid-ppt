@@ -2,7 +2,7 @@
 
 ## Current preferred route
 
-For dashboards, monitoring screens, architecture summaries, and complex enterprise presentation pages:
+For dashboards, monitoring screens, architecture summaries, capability maps, and complex enterprise presentation pages:
 
 1. discuss requirements in Chinese
 2. generate or refine visuals if needed
@@ -23,6 +23,9 @@ For dashboards, monitoring screens, architecture summaries, and complex enterpri
 - value summary text
 - tables
 - simple metric cards
+- architecture blocks
+- labels and connectors in framework pages
+- arrows, containers, and diagram captions
 
 ### Keep as image
 
@@ -31,6 +34,15 @@ For dashboards, monitoring screens, architecture summaries, and complex enterpri
 - glow-heavy panels
 - complex dashboard screenshots
 - texture-heavy or gradient-heavy blocks
+
+### Good VBA-native targets
+
+- architecture diagrams
+- layered frameworks
+- capability maps
+- relationship diagrams
+- card-based structured pages
+- flowcharts with editable labels and arrows
 
 ## Quality rule
 

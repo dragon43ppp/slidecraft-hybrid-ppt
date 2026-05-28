@@ -15,6 +15,7 @@ Most presentation work lives in the messy middle:
 - source material is inconsistent
 - some pages are screenshots
 - some pages are diagrams
+- some pages are architecture frameworks or layered capability maps
 - some pages need to stay close to the original
 - some pages need to become editable for future reuse
 
@@ -29,6 +30,7 @@ This skill exists to make pragmatic decisions page by page and ship a usable res
 - makes practical elements editable: titles, text blocks, labels, tables, cards
 - helps decide when to redesign versus rebuild
 - supports both hybrid and VBA workflows
+- supports editable reconstruction of architecture diagrams, frameworks, and structured infographic pages
 
 ## Best use cases
 
@@ -37,6 +39,7 @@ This skill exists to make pragmatic decisions page by page and ship a usable res
 - complex monitoring / dashboard / enterprise slides
 - AI-generated presentation visuals that still need editable overlays
 - partial reconstruction of legacy PPT pages
+- editable architecture and capability-diagram rebuilds
 
 ## Working philosophy
 
@@ -47,6 +50,36 @@ The goal is:
 - the deck looks right
 - the important content is editable
 - the user can continue working with it tomorrow
+
+## Reconstruction modes
+
+### Hybrid mode
+
+Best for:
+
+- dashboards
+- monitoring screens
+- screenshot-heavy enterprise slides
+
+Approach:
+
+- preserve complex visual regions as images
+- rebuild titles, labels, text blocks, and practical cards as editable objects
+
+### VBA mode
+
+Best for:
+
+- architecture pages
+- framework slides
+- capability maps
+- flow and relationship diagrams
+- structured cards and panel layouts
+
+Approach:
+
+- rebuild the page with native shapes, lines, labels, and text boxes
+- use PowerPoint objects where future editing matters more than screenshot fidelity
 
 ## Included files
 

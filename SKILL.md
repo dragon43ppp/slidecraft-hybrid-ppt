@@ -1,6 +1,6 @@
 ---
 name: slidecraft-hybrid-ppt
-description: Build polished editable PowerPoint decks from messy source material using a practical hybrid workflow: redesign visuals when needed, preserve image-heavy regions where fidelity matters, and convert titles, long text, cards, tables, and key labels into editable PPT objects. Use when the user wants a real presentation delivered fast, not just design advice.
+description: Build polished editable PowerPoint decks from messy source material using a practical slide-by-slide workflow: redesign weak visuals when needed, preserve image-heavy regions where fidelity matters, reconstruct structured slides with editable PPT objects, and use VBA for native rebuilding of diagrams, architecture pages, and selected layout-heavy slides. Use when the user wants a real presentation delivered fast, not just design advice.
 ---
 
 # slidecraft-hybrid-ppt
@@ -12,6 +12,7 @@ It is built for the real world:
 - some pages need redesign
 - some pages are screenshot-heavy
 - some pages need editable text and cards
+- some pages need native editable diagrams or architecture blocks
 - some pages are better left partially image-based to preserve fidelity
 
 Instead of forcing one method everywhere, this skill picks the most practical route slide by slide.
@@ -25,6 +26,7 @@ Use this skill when the user wants to:
 - turn images or drafts into editable PPT pages
 - rebuild selected parts of a slide while preserving the original look
 - choose between image-first, hybrid, and VBA reconstruction
+- reconstruct architecture diagrams and structured infographic pages into editable objects
 
 ## Core value
 
@@ -45,7 +47,7 @@ When using this skill:
 2. Identify which pages need redesign versus reconstruction.
 3. Use image generation first when the layout still looks weak.
 4. Prefer a hybrid editable route for design-heavy or dashboard-like pages.
-5. Use VBA only when the page is structured enough for shape-native reconstruction.
+5. Use VBA when the page is structured enough for shape-native reconstruction.
 6. Deliver a real PPT result, not just suggestions.
 
 ## Decision rules
@@ -76,6 +78,14 @@ Hybrid means:
 - the user explicitly asks for the VBA route
 - the page is mostly boxes, labels, layout blocks, and structured panels
 - native PowerPoint objects matter more than exact visual replication
+- the page is an architecture diagram, relationship map, framework page, or infographic that benefits from real editable shapes
+
+### Use diagram reconstruction when
+
+- the source is a framework diagram, architecture overview, capability map, flowchart, or card-based infographic
+- text should remain editable
+- arrows, containers, labels, and regions are more valuable as native objects than as a flat image
+- the user wants future reuse instead of one-time visual fidelity
 
 ## Quality rule
 
@@ -88,6 +98,8 @@ This skill favors the best working slide over the most dogmatic reconstruction.
 - editable hybrid PPT pages
 - redesigned slide backgrounds ready for text overlay
 - reconstructed structured slides with native shapes
+- editable architecture diagrams and framework slides
+- VBA-based rebuild modules for structured pages
 - practical delivery-ready PPT decks
 
 ## References
